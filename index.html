@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praxis 5004: Geography & Human-Environment Interaction</title>
+    <style>
+        :root {
+            --bg-color: #f3f4f6; 
+            --card-bg: #ffffff;
+            --text-main: #1f2937; 
+            --text-muted: #4b5563;
+            --border: #9ca3af;
+            --focus-ring: #2563eb; 
+            
+            --theme1-dark: #1e3a8a; 
+            --theme1-light: #eff6ff;
+            --theme2-dark: #14532d; 
+            --theme2-light: #f0fdf4;
+            --theme3-dark: #7f1d1d; 
+            --theme3-light: #fef2f2;
+            --theme4-dark: #134e4a; /* Darkened to ensure WCAG AAA contrast */
+            --theme4-light: #f0fdfa;
+            --theme5-dark: #4c1d95; 
+            --theme5-light: #f5f3ff;
+        }
+
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding: 2rem 1rem; margin: 0; }
+        .container { max-width: 950px; margin: 0 auto; background: var(--card-bg); border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15); padding: 2.5rem; }
+        h1 { color: #111827; margin-top: 0; border-bottom: 3px solid #4b5563; padding-bottom: 1rem; margin-bottom: 2rem; text-align: center; }
+        .instructions { background-color: #e5e7eb; border-left: 5px solid #4b5563; padding: 1.5rem; margin-bottom: 2.5rem; border-radius: 0 6px 6px 0; font-size: 1.05rem; }
+        
+        .question-section { margin-bottom: 3rem; padding: 2rem; border-radius: 8px; border: 1px solid var(--border); border-top-width: 6px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .section-theme-1 { border-top-color: var(--theme1-dark); background-color: var(--theme1-light); }
+        .section-theme-2 { border-top-color: var(--theme2-dark); background-color: var(--theme2-light); }
+        .section-theme-3 { border-top-color: var(--theme3-dark); background-color: var(--theme3-light); }
+        .section-theme-4 { border-top-color: var(--theme4-dark); background-color: var(--theme4-light); }
+        .section-theme-5 { border-top-color: var(--theme5-dark); background-color: var(--theme5-light); }
+        
+        .section-theme-1 legend { color: var(--theme1-dark); border-bottom-color: var(--theme1-dark); }
+        .section-theme-2 legend { color: var(--theme2-dark); border-bottom-color: var(--theme2-dark); }
+        .section-theme-3 legend { color: var(--theme3-dark); border-bottom-color: var(--theme3-dark); }
+        .section-theme-4 legend { color: var(--theme4-dark); border-bottom-color: var(--theme4-dark); }
+        .section-theme-5 legend, .section-theme-5 h3 { color: var(--theme5-dark); border-bottom-color: var(--theme5-dark); }
+
+        .section-img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 6px; margin-bottom: 1.5rem; border: 1px solid rgba(0,0,0,0.1); }
+        fieldset { border: none; padding: 0; margin: 0; }
+        legend { font-weight: 700; font-size: 1.35rem; margin-bottom: 1.5rem; width: 100%; padding-bottom: 0.5rem; border-bottom: 2px solid; }
+        h3 { font-weight: 700; font-size: 1.15rem; margin-top: 2rem; margin-bottom: 1rem; width: 100%; padding-bottom: 0.25rem; border-bottom: 1px solid; }
+        
+        .interactive-row { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; border: 1px solid rgba(0,0,0,0.1); margin-bottom: 0.75rem; border-radius: 6px; background-color: rgba(255, 255, 255, 0.85); flex-wrap: wrap; gap: 1rem; }
+        .interactive-row label { font-weight: 600; flex: 1; min-width: 300px; }
+        
+        select { padding: 0.6rem; border: 2px solid var(--text-muted); border-radius: 4px; font-size: 1rem; min-width: 280px; flex: 1; background-color: white; cursor: pointer; }
+        select:focus, select:focus-visible { outline: none; border-color: var(--focus-ring); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3); }
+        select.error-highlight { border-color: #dc2626; background-color: #fef2f2; }
+
+        .cloze-text { font-size: 1.1rem; line-height: 2.8; padding: 1.5rem; background-color: rgba(255, 255, 255, 0.85); border-radius: 6px; border: 1px solid rgba(0,0,0,0.1); margin-bottom: 1rem; }
+        .cloze-text select { margin: 0.25rem 0.5rem; min-width: 220px; height: 2.6rem; display: inline-block; vertical-align: middle; }
+
+        .data-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; background-color: white; }
+        .data-table th, .data-table td { border: 1px solid var(--border); padding: 0.75rem; text-align: left; }
+        .data-table th { background-color: #e5e7eb; font-weight: bold; }
+
+        .feedback-msg { font-size: 0.95rem; margin-top: 0.5rem; padding: 0.75rem; border-radius: 4px; display: none; width: 100%; box-sizing: border-box; line-height: 1.4; }
+        .feedback-msg.success { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; display: block; }
+        .feedback-msg.error { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; display: block; }
+        
+        .cloze-feedback-container { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+
+        .btn { background-color: #1f2937; color: white; border: none; padding: 1rem 2rem; font-size: 1.15rem; font-weight: 600; border-radius: 6px; cursor: pointer; display: inline-block; text-align: center; }
+        .btn:hover { background-color: #111827; }
+        .btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .btn-secondary { background-color: #4b5563; }
+        .btn-success { background-color: #14532d; }
+        .controls { text-align: center; margin-top: 2rem; display: flex; justify-content: center; gap: 1rem; }
+
+        #results-screen { display: none; text-align: center; padding: 3rem; background-color: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; margin-top: 2rem; }
+        .score-display { font-size: 3rem; font-weight: 800; color: #0f172a; margin: 1rem 0; }
+        #final-confirmation { display: none; margin-top: 1.5rem; padding: 1rem; background-color: #dcfce7; color: #166534; border-radius: 6px; font-weight: bold; }
+    </style>
+    
+    <!-- SCORM API Script -->
+    <script>
+        var scormAPI = null;
+        function findAPI(win) {
+            var attempts = 0;
+            while ((win.API == null) && (win.parent != null) && (win.parent != win)) {
+                attempts++;
+                if (attempts > 7) return null;
+                win = win.parent;
+            }
+            return win.API;
+        }
+        function initSCORM() {
+            scormAPI = findAPI(window);
+            if (scormAPI) {
+                scormAPI.LMSInitialize("");
+                scormAPI.LMSSetValue("cmi.core.lesson_status", "incomplete");
+            }
+        }
+        window.onload = initSCORM;
+    </script>
+</head>
+<body>
+
+<div class="container" id="quiz-container">
+    <h1>Praxis 5004: Geography & Human-Environment Interaction</h1>
+    
+    <div class="instructions">
+        <strong>Instructions:</strong> Complete the interactive activities below. When finished, click "Submit Quiz" to view your score. You will have the option to review and correct your mistakes before submitting your final grade to Canvas.
+    </div>
+
+    <!-- Activity 1: Map Skills -->
+    <div class="question-section section-theme-1">
+        <fieldset>
+            <legend>Activity 1: Physical Geography & Map Skills</legend>
+            <img src="map1.jpg" alt="Map Skills" class="section-img">
+            <p>Select the correct geographic concept to complete the paragraph.</p>
+            
+            <div class="cloze-text">
+                When a student wants to identify the exact location of a city using 35° N, 90° W, they are using 
+                <select id="q_map_1" aria-label="Select map skill" data-answer="absolute location with latitude and longitude" data-rationale="Latitude and longitude provide an absolute location.">
+                    <option value="">-- Select --</option>
+                    <option value="relative location">relative location</option>
+                    <option value="absolute location with latitude and longitude">absolute location with latitude and longitude</option>
+                    <option value="elevation with contour lines">elevation with contour lines</option>
+                </select>. 
+                If they are looking at a topographic map and see contour lines packed very closely together on one side of a hill, they can conclude that this side has a 
+                <select id="q_map_2" aria-label="Select topographic feature" data-answer="steeper slope" data-rationale="Closely spaced contour lines show rapid elevation change over a short distance, which indicates a steeper slope.">
+                    <option value="">-- Select --</option>
+                    <option value="lower elevation">lower elevation</option>
+                    <option value="steeper slope">steeper slope</option>
+                    <option value="more vegetation">more vegetation</option>
+                </select>. 
+                To calculate distance, if a map scale reads 1 cm = 20 km, and two towns are 4.5 cm apart on the map, the actual distance between them is 
+                <select id="q_map_3" aria-label="Select distance" data-answer="90 kilometers" data-rationale="Multiply 4.5 by 20 to get 90 kilometers.">
+                    <option value="">-- Select --</option>
+                    <option value="45 kilometers">45 kilometers</option>
+                    <option value="90 kilometers">90 kilometers</option>
+                    <option value="200 kilometers">200 kilometers</option>
+                </select>.
+            </div>
+            <div class="cloze-feedback-container" id="fb_map_container"></div>
+        </fieldset>
+    </div>
+
+    <!-- Activity 2: Earth Processes & Biomes -->
+    <div class="question-section section-theme-2">
+        <fieldset>
+            <legend>Activity 2: Earth Processes & Biomes</legend>
+            <p>Match each description to the correct landform, process, or biome.</p>
+            
+            <div class="interactive-row">
+                <label for="q_biome_1">Formed by the long-term movement and collision of tectonic plates:</label>
+                <select id="q_biome_1" data-answer="Mountain range" data-rationale="Plate collision and uplift can create mountain ranges.">
+                    <option value="">-- Select --</option>
+                    <option value="Delta">Delta</option>
+                    <option value="Mountain range">Mountain range</option>
+                    <option value="Barrier island">Barrier island</option>
+                    <option value="Repeated flooding">Repeated flooding</option>
+                </select>
+                <div class="feedback-msg" id="fb_biome_1"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_biome_2">Most directly responsible for forming a broad floodplain along a river:</label>
+                <select id="q_biome_2" data-answer="Repeated flooding and sediment deposition" data-rationale="Floodplains develop as rivers overflow their banks and deposit sediments over time.">
+                    <option value="">-- Select --</option>
+                    <option value="Glacial scraping">Glacial scraping</option>
+                    <option value="Tectonic uplift">Tectonic uplift</option>
+                    <option value="Repeated flooding and sediment deposition">Repeated flooding and sediment deposition</option>
+                </select>
+                <div class="feedback-msg" id="fb_biome_2"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_biome_3">Characterized by permafrost, a short growing season, and little tree growth:</label>
+                <select id="q_biome_3" data-answer="Tundra" data-rationale="Tundra regions are known for permafrost and treeless landscapes.">
+                    <option value="">-- Select Biome --</option>
+                    <option value="Savanna">Savanna</option>
+                    <option value="Tundra">Tundra</option>
+                    <option value="Tropical rainforest">Tropical rainforest</option>
+                    <option value="Desert">Desert</option>
+                </select>
+                <div class="feedback-msg" id="fb_biome_3"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_biome_4">Usually has the greatest biodiversity because of consistently warm temperatures and abundant rainfall:</label>
+                <select id="q_biome_4" data-answer="Tropical rainforest" data-rationale="Warm, wet conditions year-round support many forms of life.">
+                    <option value="">-- Select Biome --</option>
+                    <option value="Taiga">Taiga</option>
+                    <option value="Chaparral">Chaparral</option>
+                    <option value="Tropical rainforest">Tropical rainforest</option>
+                    <option value="Temperate grassland">Temperate grassland</option>
+                </select>
+                <div class="feedback-msg" id="fb_biome_4"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_biome_5">Associated with very low precipitation, sparse vegetation, and large daily temperature ranges:</label>
+                <select id="q_biome_5" data-answer="Desert" data-rationale="Deserts receive little precipitation and often experience wide temperature variation.">
+                    <option value="">-- Select Biome --</option>
+                    <option value="Desert">Desert</option>
+                    <option value="Wetland">Wetland</option>
+                    <option value="Temperate deciduous forest">Temperate deciduous forest</option>
+                </select>
+                <div class="feedback-msg" id="fb_biome_5"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_biome_6">Well suited for large grazing animals because they are dominated by grasses and open land:</label>
+                <select id="q_biome_6" data-answer="Grasslands" data-rationale="Grasslands provide extensive vegetation suitable for grazing herds.">
+                    <option value="">-- Select Biome --</option>
+                    <option value="Grasslands">Grasslands</option>
+                    <option value="Tundra">Tundra</option>
+                    <option value="Taiga">Taiga</option>
+                </select>
+                <div class="feedback-msg" id="fb_biome_6"></div>
+            </div>
+        </fieldset>
+    </div>
+
+    <!-- Activity 3: Human Geography & Settlement -->
+    <div class="question-section section-theme-3">
+        <fieldset>
+            <legend>Activity 3: Human Geography & Settlement</legend>
+            <img src="geography3.jpg" alt="Human Geography" class="section-img">
+            <p>Select the concept that best explains each geographic scenario.</p>
+
+            <div class="interactive-row">
+                <label for="q_hum_1">A city grows rapidly where two rivers meet and several highways cross.</label>
+                <select id="q_hum_1" data-answer="The site offers transportation advantages that encourage trade and settlement." data-rationale="Transportation connections often help cities develop as trade and economic centers.">
+                    <option value="">-- Select Explanation --</option>
+                    <option value="The area has the coldest climate in the region.">The area has the coldest climate in the region.</option>
+                    <option value="The site offers transportation advantages that encourage trade and settlement.">The site offers transportation advantages that encourage trade and settlement.</option>
+                    <option value="Rivers prevent all natural hazards.">Rivers prevent all natural hazards.</option>
+                </select>
+                <div class="feedback-msg" id="fb_hum_1"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_hum_2">Workers leave an area with few jobs and move to a city with more employment opportunities.</label>
+                <select id="q_hum_2" data-answer="Migration caused by economic push and pull factors" data-rationale="Economic push and pull factors influence human migration.">
+                    <option value="">-- Select Concept --</option>
+                    <option value="Migration caused by economic push and pull factors">Migration caused by economic push and pull factors</option>
+                    <option value="Farmers rotating crops to protect soil">Farmers rotating crops to protect soil</option>
+                    <option value="A river changing course after heavy rain">A river changing course after heavy rain</option>
+                </select>
+                <div class="feedback-msg" id="fb_hum_2"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_hum_3">Religious beliefs influence the design of temples, churches, or mosques in a city.</label>
+                <select id="q_hum_3" data-answer="Culture shaping the landscape" data-rationale="Cultural values and beliefs often influence architecture and land use.">
+                    <option value="">-- Select Concept --</option>
+                    <option value="Culture shaping the landscape">Culture shaping the landscape</option>
+                    <option value="Glaciers scraping bedrock">Glaciers scraping bedrock</option>
+                    <option value="Wind forming sand dunes">Wind forming sand dunes</option>
+                </select>
+                <div class="feedback-msg" id="fb_hum_3"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_hum_4">A region has a very high population density, an extensive transit system, and many service-sector jobs.</label>
+                <select id="q_hum_4" data-answer="Highly urbanized" data-rationale="High density, transit systems, and service economies are common characteristics of urban regions.">
+                    <option value="">-- Select Classification --</option>
+                    <option value="Remote and sparsely settled">Remote and sparsely settled</option>
+                    <option value="Dominated by subsistence farming">Dominated by subsistence farming</option>
+                    <option value="Highly urbanized">Highly urbanized</option>
+                </select>
+                <div class="feedback-msg" id="fb_hum_4"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_hum_5">Many early civilizations developed near river valleys.</label>
+                <select id="q_hum_5" data-answer="Rivers provided fresh water, fertile soil, and transportation routes." data-rationale="River valleys supported agriculture, transportation, and settlement.">
+                    <option value="">-- Select Reason --</option>
+                    <option value="River valleys always had cool climates.">River valleys always had cool climates.</option>
+                    <option value="Rivers provided fresh water, fertile soil, and transportation routes.">Rivers provided fresh water, fertile soil, and transportation routes.</option>
+                    <option value="Flooding made permanent settlement impossible.">Flooding made permanent settlement impossible.</option>
+                </select>
+                <div class="feedback-msg" id="fb_hum_5"></div>
+            </div>
+        </fieldset>
+    </div>
+
+    <!-- Activity 4: Human-Environment Interaction & Climate -->
+    <div class="question-section section-theme-4">
+        <fieldset>
+            <legend>Activity 4: Environment & Climate Concepts</legend>
+            <p>Categorize the following geographic concepts.</p>
+
+            <div class="interactive-row">
+                <label for="q_env_1">Wearing lightweight, loose-fitting clothing in a hot desert climate:</label>
+                <select id="q_env_1" data-answer="Human adaptation" data-rationale="Adaptation means adjusting behavior or lifestyle to environmental conditions.">
+                    <option value="">-- Select Category --</option>
+                    <option value="Human adaptation">Human adaptation</option>
+                    <option value="Environmental modification">Environmental modification</option>
+                </select>
+                <div class="feedback-msg" id="fb_env_1"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_env_2">In a dry region, farmers use irrigation canals to grow crops:</label>
+                <select id="q_env_2" data-answer="Modification of the environment to meet human needs" data-rationale="Irrigation changes the environment to support agriculture.">
+                    <option value="">-- Select Category --</option>
+                    <option value="Adaptation without technology">Adaptation without technology</option>
+                    <option value="Modification of the environment to meet human needs">Modification of the environment to meet human needs</option>
+                </select>
+                <div class="feedback-msg" id="fb_env_2"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_env_3">A coastal community restricts construction in wetlands and dunes:</label>
+                <select id="q_env_3" data-answer="These landforms can reduce flooding and storm damage while supporting ecosystems." data-rationale="Wetlands and dunes provide important environmental protection and habitat value.">
+                    <option value="">-- Select Reason --</option>
+                    <option value="Wetlands have no economic value.">Wetlands have no economic value.</option>
+                    <option value="These landforms can reduce flooding and storm damage while supporting ecosystems.">These landforms can reduce flooding and storm damage while supporting ecosystems.</option>
+                </select>
+                <div class="feedback-msg" id="fb_env_3"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_env_4">Two places at the same latitude have different climates because one is near a large ocean and the other is deep inside a continent:</label>
+                <select id="q_env_4" data-answer="Large bodies of water can moderate temperatures and affect precipitation." data-rationale="Latitude matters, but proximity to large bodies of water also strongly affects temperature range and precipitation.">
+                    <option value="">-- Select Explanation --</option>
+                    <option value="Latitude has no effect on climate.">Latitude has no effect on climate.</option>
+                    <option value="Large bodies of water can moderate temperatures and affect precipitation.">Large bodies of water can moderate temperatures and affect precipitation.</option>
+                </select>
+                <div class="feedback-msg" id="fb_env_4"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_env_5">Temperatures usually decrease as elevation increases because:</label>
+                <select id="q_env_5" data-answer="Air at higher elevations is less dense and holds less heat." data-rationale="Temperature generally decreases with altitude because air pressure and density drop, causing the air to hold less heat.">
+                    <option value="">-- Select Explanation --</option>
+                    <option value="Air at higher elevations is less dense and holds less heat.">Air at higher elevations is less dense and holds less heat.</option>
+                    <option value="Mountains block all sunlight above a certain height.">Mountains block all sunlight above a certain height.</option>
+                </select>
+                <div class="feedback-msg" id="fb_env_5"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_env_6">The difference between weather and climate:</label>
+                <select id="q_env_6" data-answer="A thunderstorm this afternoon is weather, while a region’s average rainfall over many years is climate." data-rationale="Weather refers to short-term atmospheric conditions; climate refers to long-term patterns.">
+                    <option value="">-- Select Difference --</option>
+                    <option value="A thunderstorm this afternoon is weather, while a region’s average rainfall over many years is climate.">A thunderstorm this afternoon is weather, while a region’s average rainfall over many years is climate.</option>
+                    <option value="Weather occurs only in winter, while climate occurs year-round.">Weather occurs only in winter, while climate occurs year-round.</option>
+                </select>
+                <div class="feedback-msg" id="fb_env_6"></div>
+            </div>
+
+            <div class="interactive-row">
+                <label for="q_env_7">Population density measures:</label>
+                <select id="q_env_7" data-answer="The number of people living in a given unit of area" data-rationale="Population density compares population to land area.">
+                    <option value="">-- Select Definition --</option>
+                    <option value="The percentage of people who live in cities">The percentage of people who live in cities</option>
+                    <option value="The number of people living in a given unit of area">The number of people living in a given unit of area</option>
+                </select>
+                <div class="feedback-msg" id="fb_env_7"></div>
+            </div>
+        </fieldset>
+    </div>
+
+    <!-- Activity 5: Data & Map Interpretation -->
+    <div class="question-section section-theme-5">
+        <fieldset>
+            <legend>Activity 5: Data & Map Interpretation</legend>
+            <img src="map5.jpg" alt="Data and Map Interpretation" class="section-img">
+            
+            <!-- Q22: Climate Data -->
+            <h3>Climate Data Comparison</h3>
+            <p>A student compares climate data for two locations.</p>
+            <table class="data-table">
+                <tr>
+                    <th>Location</th>
+                    <th>Average Annual Temperature</th>
+                    <th>Average Annual Precipitation</th>
+                </tr>
+                <tr>
+                    <td>A</td>
+                    <td>27°C</td>
+                    <td>240 cm</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>-8°C</td>
+                    <td>20 cm</td>
+                </tr>
+            </table>
+            <div class="interactive-row">
+                <label for="q_data_1">Which pairing of location and biome is most likely correct?</label>
+                <select id="q_data_1" data-answer="A = tropical rainforest; B = tundra" data-rationale="Tropical rainforests are warm and wet; tundra is very cold and relatively dry.">
+                    <option value="">-- Select an Option --</option>
+                    <option value="A = tundra; B = tropical rainforest">A = tundra; B = tropical rainforest</option>
+                    <option value="A = desert; B = temperate forest">A = desert; B = temperate forest</option>
+                    <option value="A = tropical rainforest; B = tundra">A = tropical rainforest; B = tundra</option>
+                    <option value="A = grassland; B = chaparral">A = grassland; B = chaparral</option>
+                </select>
+                <div class="feedback-msg" id="fb_data_1"></div>
+            </div>
+
+            <!-- Q23: Map Description -->
+            <h3>Map Description</h3>
+            <p>A map of a country shows that most major cities are located along the coastline and near the mouths of navigable rivers, while the interior has fewer large cities and more mountains.</p>
+            <div class="interactive-row">
+                <label for="q_data_2">Which conclusion is best supported by the map description?</label>
+                <select id="q_data_2" data-answer="Transportation and trade routes have strongly influenced settlement patterns." data-rationale="Coastal access and navigable rivers often encourage trade, urban growth, and settlement.">
+                    <option value="">-- Select an Option --</option>
+                    <option value="Coastal areas always have the best farmland.">Coastal areas always have the best farmland.</option>
+                    <option value="Transportation and trade routes have strongly influenced settlement patterns.">Transportation and trade routes have strongly influenced settlement patterns.</option>
+                    <option value="Mountains completely prevent human settlement.">Mountains completely prevent human settlement.</option>
+                    <option value="Inland regions cannot support agriculture.">Inland regions cannot support agriculture.</option>
+                </select>
+                <div class="feedback-msg" id="fb_data_2"></div>
+            </div>
+
+            <!-- Q24: Population Table -->
+            <h3>Population Table</h3>
+            <p>A class studies four regions.</p>
+            <table class="data-table">
+                <tr>
+                    <th>Region</th>
+                    <th>Land Area (sq. km)</th>
+                    <th>Population</th>
+                </tr>
+                <tr><td>W</td><td>1,000</td><td>500,000</td></tr>
+                <tr><td>X</td><td>2,000</td><td>300,000</td></tr>
+                <tr><td>Y</td><td>800</td><td>120,000</td></tr>
+                <tr><td>Z</td><td>5,000</td><td>450,000</td></tr>
+            </table>
+            <div class="interactive-row">
+                <label for="q_data_3">Which region has the highest population density?</label>
+                <select id="q_data_3" data-answer="W" data-rationale="Region W has 500 people per sq. km, which is higher than the other regions.">
+                    <option value="">-- Select Region --</option>
+                    <option value="W">Region W</option>
+                    <option value="X">Region X</option>
+                    <option value="Y">Region Y</option>
+                    <option value="Z">Region Z</option>
+                </select>
+                <div class="feedback-msg" id="fb_data_3"></div>
+            </div>
+
+            <!-- Q25: Short Passage -->
+            <h3>Geographic Passage</h3>
+            <p>In one mountainous region, many farmers grow crops on flat steps cut into steep hillsides. These fields help slow runoff during heavy rains and make farming possible on slopes where planting would otherwise be difficult.</p>
+            <div class="interactive-row">
+                <label for="q_data_4">Which geographic concept is best illustrated by the passage?</label>
+                <select id="q_data_4" data-answer="Humans modifying the environment to adapt agricultural practices to physical conditions" data-rationale="Terrace farming is a clear example of people changing land surfaces to make farming possible in challenging environments.">
+                    <option value="">-- Select Concept --</option>
+                    <option value="Absolute location">Absolute location</option>
+                    <option value="Humans modifying the environment to adapt agricultural practices to physical conditions">Humans modifying the environment to adapt agricultural practices to physical conditions</option>
+                    <option value="Natural vegetation zones">Natural vegetation zones</option>
+                    <option value="The movement of tectonic plates">The movement of tectonic plates</option>
+                </select>
+                <div class="feedback-msg" id="fb_data_4"></div>
+            </div>
+        </fieldset>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls" id="main-controls">
+        <button class="btn" onclick="submitQuiz()">Submit Quiz</button>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen">
+        <h2>Activity Complete!</h2>
+        <div class="score-display">You scored <span id="score-percentage">0</span>%</div>
+        <div class="controls">
+            <button class="btn btn-secondary" id="btn-review" onclick="reviewMistakes()">Review & Correct Mistakes</button>
+            <button class="btn btn-success" onclick="submitToCanvas()">Submit Score As Is</button>
+        </div>
+        <div id="final-confirmation">Your grade has been submitted to Canvas! You may now close this window.</div>
+    </div>
+
+</div>
+
+<script>
+    let finalScore = 0;
+    const totalQuestions = 25; 
+
+    function submitQuiz() {
+        let correctCount = 0;
+        const selects = document.querySelectorAll('select');
+        
+        selects.forEach(select => {
+            if (select.value === select.getAttribute('data-answer')) {
+                correctCount++;
+            }
+        });
+
+        finalScore = Math.round((correctCount / totalQuestions) * 100);
+        
+        document.getElementById('quiz-container').querySelectorAll('.question-section').forEach(sec => sec.style.display = 'none');
+        document.getElementById('main-controls').style.display = 'none';
+        document.querySelector('.instructions').style.display = 'none';
+        
+        document.getElementById('score-percentage').innerText = finalScore;
+        document.getElementById('results-screen').style.display = 'block';
+
+        if (finalScore === 100) {
+            document.getElementById('btn-review').style.display = 'none';
+        } else {
+            document.getElementById('btn-review').style.display = 'inline-block';
+        }
+    }
+
+    function reviewMistakes() {
+        document.getElementById('results-screen').style.display = 'none';
+        document.querySelector('.instructions').style.display = 'block';
+        document.getElementById('quiz-container').querySelectorAll('.question-section').forEach(sec => sec.style.display = 'block');
+        document.getElementById('main-controls').style.display = 'flex';
+
+        const selects = document.querySelectorAll('select');
+        const mapFeedbackContainer = document.getElementById('fb_map_container');
+        mapFeedbackContainer.innerHTML = ''; 
+
+        selects.forEach(select => {
+            const isCorrect = select.value === select.getAttribute('data-answer');
+            const rationale = select.getAttribute('data-rationale');
+            
+            if (select.id.startsWith('q_map_')) {
+                if (select.value !== "") {
+                    select.classList.toggle('error-highlight', !isCorrect);
+                    if (isCorrect) {
+                        const fb = document.createElement('div');
+                        fb.className = 'feedback-msg success';
+                        fb.innerText = rationale;
+                        mapFeedbackContainer.appendChild(fb);
+                    }
+                }
+            } else {
+                const fbId = 'fb_' + select.id.substring(2);
+                const fbElement = document.getElementById(fbId);
+                
+                if (fbElement) {
+                    if (select.value === "") {
+                        fbElement.style.display = 'none';
+                        select.classList.remove('error-highlight');
+                    } else if (isCorrect) {
+                        fbElement.className = 'feedback-msg success';
+                        fbElement.innerText = rationale;
+                        select.classList.remove('error-highlight');
+                    } else {
+                        fbElement.className = 'feedback-msg error';
+                        fbElement.innerText = "Incorrect. Please try again.";
+                        select.classList.add('error-highlight');
+                    }
+                }
+            }
+        });
+    }
+
+    function submitToCanvas() {
+        document.getElementById('final-confirmation').style.display = 'block';
+        document.getElementById('btn-review').style.display = 'none';
+        
+        if (scormAPI) {
+            scormAPI.LMSSetValue("cmi.core.score.raw", finalScore);
+            
+            setTimeout(function() {
+                scormAPI.LMSSetValue("cmi.core.lesson_status", "completed");
+                scormAPI.LMSCommit("");
+            }, 300);
+        }
+    }
+</script>
+
+</body>
+</html>
